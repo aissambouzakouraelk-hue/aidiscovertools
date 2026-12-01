@@ -105,17 +105,55 @@
   },
   {
     "name": "Anyword",
-    "description": "Performance-focused marketing text generation.",
+    "description": "Marketing copy generation with predictive performance scoring.",
     "category": "writing",
-    "pricing": "Freemium",
-    "website": "https://anyword.com"
+    "pricing": "Paid",
+    "website": "https://anyword.com",
+    "review": {
+      "whatItIs": "Anyword is a marketing-focused writing platform that generates and evaluates copy for campaigns. It provides predicted performance scores and features for maintaining brand voice.",
+      "whoItIsFor": "It is most relevant to marketers creating multiple ad, email or landing page variants. For occasional personal writing, a general assistant may be sufficient.",
+      "bestAt": "Create two headlines for the same audience and offer, compare the scores, and use the suggestions to prepare a controlled A/B test. Keep your audience, channel and conversion goal consistent.",
+      "limitations": "A predicted score is an estimate, not evidence that an ad will convert. Actual performance depends on creative, audience, placement and offer. Check claims and track real outcomes instead of selecting copy solely by score.",
+      "pricing": "Anyword advertises paid subscriptions and a trial. Compare access to scoring, brand voice, seats and performance data in the official plan table; do not assume trial access continues without payment.",
+      "alternatives": "Compare Jasper for brand-oriented campaign creation, Copy.ai for marketing workflows, or ChatGPT for drafting variants followed by your own campaign testing.",
+      "verdict": "Consider Anyword when you frequently produce and measure marketing copy. Evaluate whether its scores help you choose better experiments, not whether they sound impressive.",
+      "sources": [
+        {
+          "label": "Anyword product overview",
+          "url": "https://www.anyword.com/"
+        },
+        {
+          "label": "Anyword plans and pricing",
+          "url": "https://www.anyword.com/pricing"
+        }
+      ]
+    }
   },
   {
     "name": "Writer",
-    "description": "Enterprise writing assistant and style guardrails.",
+    "description": "Enterprise AI agents, repeatable workflows and brand governance.",
     "category": "writing",
     "pricing": "Paid",
-    "website": "https://writer.com"
+    "website": "https://writer.com",
+    "review": {
+      "whatItIs": "WRITER is an enterprise AI platform for repeatable workflows and agent-assisted work. Its offerings include configurable Playbooks, team context, brand profiles and administration controls, not just writing assistance.",
+      "whoItIsFor": "Marketing and revenue teams that need repeatable processes, shared context and approvals are the most relevant audience. Individuals looking for a spelling checker should compare simpler options first.",
+      "bestAt": "Pilot one recurring workflow, such as preparing a product brief from approved source material. Set clear instructions, require review by the responsible team, and measure how much revision remains after the output.",
+      "limitations": "A team must maintain approved source material and check what its agents can access. Human approval is important for factual, customer-facing and regulated content. Enterprise integrations and governance can require onboarding effort.",
+      "pricing": "WRITER lists Starter and Enterprise options. Starter advertises a 14-day trial; enterprise pricing requires contacting sales. Check seat costs, credits and connector limits on the official plans page.",
+      "alternatives": "Compare Jasper for brand-focused marketing content, or a general team AI assistant if you need conversational drafting rather than governed workflows. Evaluate access controls and approved data integrations separately.",
+      "verdict": "WRITER is most relevant when the cost of inconsistent processes exceeds the effort of setting up team workflows. Start with one use case and a clear approval process.",
+      "sources": [
+        {
+          "label": "WRITER plans and pricing",
+          "url": "https://writer.com/plans/"
+        },
+        {
+          "label": "WRITER platform help",
+          "url": "https://support.writer.com/articles/3099016123-what-is-writer"
+        }
+      ]
+    }
   },
   {
     "name": "HyperWrite",
@@ -539,10 +577,29 @@
   },
   {
     "name": "Tabnine",
-    "description": "Private code completion for teams.",
+    "description": "AI coding assistance; current availability and pricing require confirmation.",
     "category": "coding",
-    "pricing": "Free",
-    "website": "https://www.tabnine.com"
+    "pricing": "Paid",
+    "website": "https://www.tabnine.com",
+    "review": {
+      "whatItIs": "Tabnine has provided IDE-based code suggestions and coding chat, including deployment options for organizations with code privacy requirements. Its documentation remains available, but buyers should confirm current product availability.",
+      "whoItIsFor": "Development teams evaluating code assistants in controlled environments should check whether Tabnine still meets their deployment, IDE and procurement requirements.",
+      "bestAt": "For an existing deployment, evaluate suggestions on a small non-sensitive project: use the same refactoring task, run unit tests and review the proposed change. Compare review effort with your current workflow.",
+      "limitations": "The former public pricing URL redirected to a Tricentis contact page when checked on December 1, 2026. Existing documentation may describe historical offerings rather than plans available to new customers. Do not rely on old free-tier listings or assume a standalone subscription is available.",
+      "pricing": "A current self-service price or permanent free plan could not be confirmed. Ask the provider about availability, licensing, support and deployment before budgeting.",
+      "alternatives": "Evaluate GitHub Copilot, Cursor or Continue according to your IDE, data-handling rules and deployment model. Confirm current terms with each provider and never send confidential code to an unapproved service.",
+      "verdict": "Existing customers should confirm support and migration options. New buyers should verify availability before choosing Tabnine and shortlist currently available alternatives.",
+      "sources": [
+        {
+          "label": "Tabnine documentation",
+          "url": "https://docs.tabnine.com/main"
+        },
+        {
+          "label": "Former Tabnine pricing URL",
+          "url": "https://www.tabnine.com/pricing/"
+        }
+      ]
+    }
   },
   {
     "name": "Replit AI",
@@ -693,10 +750,29 @@
   },
   {
     "name": "Ocoya",
-    "description": "Social media creation and scheduling.",
+    "description": "Social content creation, publishing and scheduling across channels.",
     "category": "marketing",
-    "pricing": "Freemium",
-    "website": "https://www.ocoya.com"
+    "pricing": "Paid",
+    "website": "https://www.ocoya.com",
+    "review": {
+      "whatItIs": "Ocoya combines content creation and scheduled publishing for social channels. Its current plan table also describes automation and shared usage credits.",
+      "whoItIsFor": "Small businesses, creators and marketing teams that manage several social profiles may benefit from one editorial calendar. Someone who posts rarely may prefer native scheduling tools.",
+      "bestAt": "Prepare a week of posts for two channels. Adapt each caption and image to the channel, schedule them and check the published results. Use the same workflow to estimate how many credits you need.",
+      "limitations": "Channel features and publishing permissions vary. Review scheduled content before it goes live, especially automated captions. Credits are a cost factor, and failed account authorizations can interrupt publishing.",
+      "pricing": "The official pricing page lists a Starter subscription at $29 per month, 5 channels and 300 credits, with a 7-day trial and payment card required, as checked on December 1, 2026. Other tiers and taxes may change the total. Check renewal and credit rules before subscribing.",
+      "alternatives": "Compare Buffer or native platform schedulers if you mainly need publishing. Compare a separate design tool plus a scheduler when visual editing matters more than a combined workflow.",
+      "verdict": "Ocoya is worth comparing if you want to coordinate creation and publishing across channels. Budget using your actual monthly posting and generation volume.",
+      "sources": [
+        {
+          "label": "Ocoya pricing and credit rules",
+          "url": "https://www.ocoya.com/pricing"
+        },
+        {
+          "label": "Ocoya documentation",
+          "url": "https://docs.ocoya.com/"
+        }
+      ]
+    }
   },
   {
     "name": "Predis.ai",
@@ -879,10 +955,29 @@
   },
   {
     "name": "Motion",
-    "description": "AI calendar and schedule optimizer.",
+    "description": "Automatic task scheduling, calendars and project planning.",
     "category": "productivity",
-    "pricing": "Freemium",
-    "website": "https://www.usemotion.com"
+    "pricing": "Paid",
+    "website": "https://www.usemotion.com",
+    "review": {
+      "whatItIs": "Motion combines calendars, tasks and project management. Its scheduling system places flexible tasks around fixed events according to deadlines, estimated duration, priority and availability.",
+      "whoItIsFor": "Consider Motion if you juggle client projects or meetings and regularly have to move work blocks around. A simple calendar may be enough if you mostly need reminders.",
+      "bestAt": "Try a realistic planning exercise: enter three tasks with different deadlines and durations, add a fixed meeting, then move the meeting. Check whether the rearranged plan leaves enough time to finish each task.",
+      "limitations": "The schedule depends on the accuracy of your task estimates. An unrealistic deadline can produce an inconvenient plan, including work outside normal hours for hard deadlines. Review the proposed schedule rather than treating it as a commitment.",
+      "pricing": "Motion advertises a trial and paid Pro AI and Business AI subscriptions. Compare billing period, per-seat cost and included credits on the official pricing page before starting a trial. A trial is not a permanent free plan.",
+      "alternatives": "Compare Reclaim AI for calendar-based scheduling, Todoist for task management, or a conventional calendar with manual time blocking. Choose according to whether your main problem is rescheduling or capturing tasks.",
+      "verdict": "Motion is worth evaluating when repeated scheduling changes are costing you time. Test with a real week of work before moving an entire team.",
+      "sources": [
+        {
+          "label": "Motion pricing",
+          "url": "https://www.usemotion.com/pricing"
+        },
+        {
+          "label": "Motion auto-scheduling documentation",
+          "url": "https://www.usemotion.com/help/time-management/auto-scheduling"
+        }
+      ]
+    }
   },
   {
     "name": "Reclaim AI",
