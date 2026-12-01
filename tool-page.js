@@ -521,7 +521,8 @@ function setSeoMeta(tool, relatedTools) {
   const title = `${tool.name} Review, Pricing & Alternatives (2026) | AI Discover Tools`;
   const description = `Learn what ${tool.name} does, key features, use cases, pros and cons, pricing, and top alternatives in ${formatCategoryName(tool.category)}.`;
   const slug = encodeURIComponent(getToolSlug(tool));
-  const url = tool.review?.whatItIs ? `https://aidiscovertools.com/tools/${slug}/` : `https://aidiscovertools.com/tool.html?name=${slug}`;
+  const legacyPath = window.location.pathname === "/tool" ? "/tool" : "/tool.html";
+  const url = tool.review?.whatItIs ? `https://aidiscovertools.com/tools/${slug}/` : `https://aidiscovertools.com${legacyPath}?name=${slug}`;
 
   document.title = title;
 
@@ -531,7 +532,7 @@ function setSeoMeta(tool, relatedTools) {
   const ogTitle = document.querySelector('meta[property="og:title"]');
   const ogDescription = document.querySelector('meta[property="og:description"]');
   const ogUrl = document.querySelector('meta[property="og:url"]');
-  const canonical = document.getElementById("canonicalUrl");
+  const canonical = document.querySelector('link[rel="canonical"]');
 
   if (ogTitle) ogTitle.setAttribute("content", title);
   if (ogDescription) ogDescription.setAttribute("content", description);
