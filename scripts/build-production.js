@@ -18,7 +18,7 @@ const verifyMarker = /\[VERIFY\]/i;
 const indexable = html => !/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
 // Only the ownership-verification homepage and original calculator may load AdSense.
 const adEligibleRoot = new Set(['index.html', 'ai-cost-calculator.html']);
-const adScript = /<script\\b[^>]*\\bsrc=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js[^"']*["'][^>]*>\\s*<\\/script>\\s*/gi;
+const adScript = /<script\b[^>]*\bsrc=["']https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi;
 const adTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7512084984607252" crossorigin="anonymous"></script>';
 const write = (name, value) => fs.writeFileSync(path.join(output, name), value, 'utf8');
 if (!fs.existsSync(path.join(preview, 'tools'))) {
