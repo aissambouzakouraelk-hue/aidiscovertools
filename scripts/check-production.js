@@ -69,7 +69,12 @@ assert(scoreCandidate([4,4,4,4,4],w,'fail').eligible===false,'Scorecard safety g
 assert(scoreCandidate([4,null,4,4,4],w,'pass').score===null,'Incomplete candidate received score');
 
 assert(urls.length===new Set(urls).size,'Duplicate sitemap URL');
-assert(!sitemap.includes('<lastmod>'),'Sitemap must not invent bulk modification dates');
+const editorialDates=require('./editorial-lastmod.js');
+for(const row of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)){
+  const key=new URL(row[1]).pathname.replace(/^\//,'').replace(/\.html$/,'')||'index';
+  assert((row[2]||null)===(editorialDates[key]||null),'Incorrect editorial lastmod: '+row[1]);
+}
+assert(sitemap.includes('<lastmod>2026-12-03</lastmod>'),'Missing actual editorial update dates');
 assert(!sitemap.includes('tool.html?name='),'Do not sitemap parameterized tool templates');
 assert(read('robots.txt').includes('Sitemap: https://aidiscovertools.com/sitemap.xml'), 'Wrong sitemap location');
 assert(!/noindex/i.test(read('index.html').match(/<meta[^>]+name=["']robots["'][^>]+>/i)?.[0]||''),'Home accidentally noindexed');

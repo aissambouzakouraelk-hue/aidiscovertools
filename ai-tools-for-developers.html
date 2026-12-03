@@ -41,7 +41,8 @@
       <h2>Recommended AI Tools for Developers</h2>
       <section id="guideTools" class="landing-grid"></section>
     </article>
-  </main>
+  <section class="tool-review-section"><h2>Evaluate a coding assistant before paying</h2><p>Use a non-sensitive sample repository, the same bug report and the same acceptance tests for each candidate. Include code review time in your estimate. The <a href="ai-tool-scorecard.html">comparison scorecard</a> includes a data-handling gate that prevents a tool with unresolved security requirements from being recommended. Record cost and review time with the <a href="ai-cost-calculator.html">subscription calculator</a>. For a separate baseline of general assistant reasoning and instruction-following, use the <a href="ai-assistant-test-kit.html">assistant test kit</a>.</p></section>
+</main>
 
   <footer class="site-footer" aria-label="Footer">
     <div class="container footer-wrap">
@@ -79,7 +80,7 @@
 
     function getPriceLabel(tool) {
       if (tool.price?.model === "Free") return "Free";
-      return `${tool.price?.model || "Paid"} - $${tool.price?.monthly || 0}/mo`;
+      return `${tool.price?.model || "Check plans"} · confirm with provider`;
     }
 
     function developerScore(tool) {

@@ -1,0 +1,20 @@
+name: Notify search engines of updated editorial pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ad7903f78e04c516b2f6d1849a53ce07.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify published key and submit changed URLs only
+        run: node scripts/submit-indexnow.js

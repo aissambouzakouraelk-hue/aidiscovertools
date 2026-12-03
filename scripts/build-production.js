@@ -98,9 +98,11 @@ for (const tool of catalog) {
   fs.writeFileSync(path.join(folder, 'index.html'), html);
 }
 const unique = [...new Set(urls)];
+const editorialDates=require('./editorial-lastmod.js');
+const lastmodFor=url=>editorialDates[new URL(url).pathname.replace(/^\//,'').replace(/\.html$/,'')||'index'];
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  unique.map(url => '  <url><loc>' + url.replace(/&/g, '&amp;') + '</loc></url>').join('\n') +
+  unique.map(url => '  <url><loc>' + url.replace(/&/g, '&amp;') + '</loc>' + (lastmodFor(url)?'<lastmod>'+lastmodFor(url)+'</lastmod>':'') + '</url>').join('\n') +
   '\n</urlset>\n';
 write('sitemap.xml', xml);
 write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + domain + '/sitemap.xml\n');
