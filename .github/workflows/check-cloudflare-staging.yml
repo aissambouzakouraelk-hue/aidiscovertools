@@ -57,9 +57,13 @@ jobs:
           node <<'NODE'
           'use strict';
           const base='https://aidiscovertools.pages.dev';
+          (async()=>{
           const cases=[
             {path:'/',desc:'home',expect:200,body:'Find and compare AI tools'},
             {path:'/ai-cost-calculator',desc:'original cost calculator',expect:200,body:'AI tool cost and time savings calculator'},
+            {path:'/ai-tool-scorecard',desc:'original comparison scorecard',expect:200,body:'AI tool comparison scorecard'},
+            {path:'/ai-assistant-test-kit',desc:'original assistant test kit',expect:200,body:'Answer key and pass conditions'},
+            {path:'/best-ai-tools-for-students.html',desc:'consolidated student guide',expect:200,body:'AI Tools for Students',finalPath:'/ai-tools-for-students'},
             {path:'/about',desc:'about clean URL',expect:200,body:'About'},
             {path:'/about.html',desc:'old .html category link',expect:200,body:'About'},
             {path:'/ai-writing-tools.html',desc:'writing category',expect:200,body:'AI Writing'},
@@ -82,12 +86,12 @@ jobs:
               const body=await r.text();
               const statusOK=r.status===c.expect;
               const contentOK=!c.body||body.toLowerCase().includes(c.body.toLowerCase());
-              let ok=statusOK&&contentOK;
+              let ok=statusOK&&contentOK&&(!c.finalPath||new URL(r.url).pathname===c.finalPath);
               if(c.path==='/'){
                 ok=ok&&body.includes('G-ZRFF519KR8')&&body.includes('AW-17735313498');
                 ok=ok&&body.includes('ca-pub-7512084984607252')&&!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(body);
               }
-              if(c.path==='/sitemap.xml')ok=ok&&body.includes('https://aidiscovertools.com/tools/chatgpt/');
+              if(c.path==='/sitemap.xml')ok=ok&&body.includes('https://aidiscovertools.com/tools/chatgpt/')&&body.includes('https://aidiscovertools.com/ai-tool-scorecard')&&body.includes('https://aidiscovertools.com/ai-assistant-test-kit')&&!body.includes('https://aidiscovertools.com/best-ai-tools-for-students');
               outputs.push({path:c.path,http:r.status,final:r.url,bytes:body.length,ok,preview:body.substring(0,65).replace(/\s+/g,' ')});
               console.log((ok?'PASS ':'FAIL ')+JSON.stringify(outputs.at(-1)));
               if(!ok)failed++;
@@ -104,4 +108,5 @@ jobs:
               outputs.map(x=>'- '+(x.ok?'PASS':'FAIL')+' '+x.path+' → HTTP '+x.http+' ['+x.final+']').join('\n')+'\n');
           }
           if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
           NODE

@@ -8,8 +8,8 @@ const CATEGORY_PAGE_MAP = {
   writing: "ai-writing-tools.html",
   image: "ai-image-generators.html",
   video: "ai-video-tools.html",
-  coding: "best-ai-tools-for-developers.html",
-  marketing: "best-ai-tools-for-marketing.html",
+  coding: "ai-tools-for-developers.html",
+  marketing: "ai-tools-for-marketing.html",
   productivity: "ai-productivity-tools.html"
 };
 
@@ -518,8 +518,8 @@ function getRelatedTools(currentTool) {
 }
 
 function setSeoMeta(tool, relatedTools) {
-  const title = `${tool.name} Review, Pricing & Alternatives (2026) | AI Discover Tools`;
-  const description = `Learn what ${tool.name} does, key features, use cases, pros and cons, pricing, and top alternatives in ${formatCategoryName(tool.category)}.`;
+  const title = `${tool.name} — Directory Entry | AI Discover Tools`;
+  const description = `${tool.name}: directory summary and official website. Confirm current details with the provider.`;
   const slug = encodeURIComponent(getToolSlug(tool));
   const legacyPath = window.location.pathname === "/tool" ? "/tool" : "/tool.html";
   const url = tool.review?.whatItIs ? `https://aidiscovertools.com/tools/${slug}/` : `https://aidiscovertools.com${legacyPath}?name=${slug}`;
@@ -540,39 +540,8 @@ function setSeoMeta(tool, relatedTools) {
   if (canonical) canonical.setAttribute("href", url);
   if (!tool.review?.whatItIs) { const robots = document.querySelector('meta[name="robots"]'); if (robots) robots.setAttribute("content", "noindex,follow"); }
 
-  const faqEntities = getFaq(tool, relatedTools).map(item => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.a
-    }
-  }));
-
   const structuredData = document.getElementById("structuredData");
-  if (structuredData) {
-    structuredData.textContent = JSON.stringify(
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "SoftwareApplication",
-            name: tool.name,
-            applicationCategory: formatCategoryName(tool.category),
-            description: tool.description,
-            url: tool.url,
-            keywords: (tool.tags || []).join(", ")
-          },
-          {
-            "@type": "FAQPage",
-            mainEntity: faqEntities
-          }
-        ]
-      },
-      null,
-      2
-    );
-  }
+  if (structuredData) structuredData.textContent = '{}';
 }
 
 function renderTool(tool, relatedTools) {
@@ -838,6 +807,10 @@ async function initializeToolPage() {
     return;
   }
 
+  if (tool.review?.whatItIs) {
+    window.location.replace("/tools/" + encodeURIComponent(getToolSlug(tool)) + "/");
+    return;
+  }
   const relatedTools = getRelatedTools(tool);
   renderTool(tool, relatedTools);
   renderAlternatives(tool, relatedTools);

@@ -39,6 +39,28 @@ jobs:
               })
             },
             {
+              path: '/ai-tool-scorecard.html', name: 'Original comparison scorecard',
+              verify: text => ({
+                'Scorecard form and script': text.includes('id="scoreForm"') && text.includes('ai-tool-scorecard.js'),
+                'Scoring rubric': text.includes('Scoring rubric'),
+                'No advertising': !text.includes('client=ca-' + publisher)
+              })
+            },
+            {
+              path: '/ai-assistant-test-kit.html', name: 'Original assistant test kit',
+              verify: text => ({
+                'Three reproducible tasks': ['id="prompt1"','id="prompt2"','id="prompt3"'].every(s=>text.includes(s)),
+                'Answer keys': text.includes('Answer key and pass conditions'),
+                'No advertising': !text.includes('client=ca-' + publisher)
+              })
+            },
+            {
+              path: '/best-ai-tools-for-students.html', name: 'Consolidated student guide',
+              verify: (text,finalUrl) => ({
+                'Redirect to maintained guide': /^\/ai-tools-for-students(?:\.html)?$/.test(new URL(finalUrl).pathname)
+              })
+            },
+            {
               path: '/contact.html', name: 'Ad-free contact page',
               verify: text => ({
                 'No AdSense on contact page': !text.includes('client=ca-' + publisher)
@@ -62,7 +84,9 @@ jobs:
               verify: text => ({
                 'Has canonical home': text.includes('https://aidiscovertools.com/'),
                 'Lists detailed ChatGPT page': text.includes('https://aidiscovertools.com/tools/chatgpt/'),
-                'No parameter template': !text.includes('tool.html?name=')
+                'No parameter template': !text.includes('tool.html?name='),
+                'New original resources': text.includes('https://aidiscovertools.com/ai-tool-scorecard') && text.includes('https://aidiscovertools.com/ai-assistant-test-kit'),
+                'Duplicate guide excluded': !text.includes('https://aidiscovertools.com/best-ai-tools-for-students')
               })
             },
             {
