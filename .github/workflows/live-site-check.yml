@@ -15,6 +15,8 @@ jobs:
       - name: Inspect public site and monetization files
         shell: bash
         run: |
+          # Wait for the connected host to finish its production build before checking live URLs.
+          sleep 90
           node <<'NODE'
           'use strict';
           const domain = 'https://aidiscovertools.com';
@@ -27,6 +29,19 @@ jobs:
                 'AdSense publisher': text.includes('client=ca-' + publisher),
                 'Indexable home': !/<meta\s+name=["']robots["'][^>]*noindex/i.test(text),
                 'Not staging URL': new URL(finalUrl).hostname === 'aidiscovertools.com'
+              })
+            },
+            {
+              path: '/ai-cost-calculator.html', name: 'Original cost calculator',
+              verify: text => ({
+                'Working calculator form': text.includes('id="costForm"') && text.includes('ai-cost-calculator.js'),
+                'Original worked examples': text.includes('Worked example: a freelancer')
+              })
+            },
+            {
+              path: '/contact.html', name: 'Ad-free contact page',
+              verify: text => ({
+                'No AdSense on contact page': !text.includes('client=ca-' + publisher)
               })
             },
             {
@@ -55,7 +70,7 @@ jobs:
               verify: (text, finalUrl) => ({
                 'Proper route': new URL(finalUrl).pathname === '/tools/chatgpt/',
                 'Canonical': text.includes('https://aidiscovertools.com/tools/chatgpt/'),
-                'AdSense on reviewed page': text.includes('client=ca-' + publisher),
+                'Ad-free editorial profile': !text.includes('client=ca-' + publisher),
                 'Review indexable': !/<meta\s+name=["']robots["'][^>]*noindex/i.test(text)
               })
             },
@@ -88,7 +103,7 @@ jobs:
               expectStatus: 404,
               verify: text => ({
                 'Helpful missing-page text': text.includes('This link is no longer available'),
-                'Tool finder link available': text.includes('/ai-tool-finder.html')
+                'Tool finder link available': /href=["']\/ai-tool-finder(?:\.html)?["']/i.test(text)
               })
             }
           ];

@@ -58,7 +58,8 @@ jobs:
           'use strict';
           const base='https://aidiscovertools.pages.dev';
           const cases=[
-            {path:'/',desc:'home',expect:200,body:'Find the right AI tool'},
+            {path:'/',desc:'home',expect:200,body:'Find and compare AI tools'},
+            {path:'/ai-cost-calculator',desc:'original cost calculator',expect:200,body:'AI tool cost and time savings calculator'},
             {path:'/about',desc:'about clean URL',expect:200,body:'About'},
             {path:'/about.html',desc:'old .html category link',expect:200,body:'About'},
             {path:'/ai-writing-tools.html',desc:'writing category',expect:200,body:'AI Writing'},
