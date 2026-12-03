@@ -98,8 +98,8 @@ const categoryPageMap = {
   image: "ai-image-generators.html",
   video: "ai-video-tools.html",
   productivity: "ai-productivity-tools.html",
-  coding: "best-ai-tools-for-developers.html",
-  marketing: "best-ai-tools-for-marketing.html"
+  coding: "ai-tools-for-developers.html",
+  marketing: "ai-tools-for-marketing.html"
 };
 
 const useCaseConfigs = {
@@ -710,7 +710,7 @@ function createGridAdCard() {
   return ad;
 }
 
-function renderGridWithAds(gridElement, items, renderer, includeAds = true) {
+function renderGridWithAds(gridElement, items, renderer, includeAds = false) {
   if (!gridElement) return;
   gridElement.innerHTML = "";
   items.forEach((tool, index) => {
@@ -888,7 +888,7 @@ function getFilteredTools() {
 }
 
 function getHomepageEditorialTools() {
-  const eligible = toolsData.filter(tool => (tool.description || "").trim().length > 40);
+  const eligible = toolsData.filter(tool => tool.review?.whatItIs);
   const ranked = [...eligible].sort((a, b) => getPopularityScore(b) - getPopularityScore(a) || a.name.localeCompare(b.name));
   const curated = prioritizeToolsByNames(ranked, editorialTopToolNames, 15);
   return curated.slice(0, 15);
@@ -899,14 +899,14 @@ function renderPopularTools() {
     const curatedTools = getHomepageEditorialTools();
     const term = searchInput ? searchInput.value.trim().toLowerCase() : "";
     const visibleCurated = term
-      ? curatedTools.filter(tool => getToolRelevanceScore(tool, term) > 0)
+      ? toolsData.map(tool=>({tool,score:getToolRelevanceScore(tool,term)})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,24).map(item=>item.tool)
       : curatedTools;
 
     renderGridWithAds(popularToolsGrid, visibleCurated, (tool, index) => createToolCard(tool, index + 1), false);
     if (resultInfo) {
       resultInfo.textContent = term
-        ? `${visibleCurated.length} editor-selected tools match "${term}".`
-        : `Showing ${visibleCurated.length} editor-selected tools reviewed for real-world workflows.`;
+        ? `${visibleCurated.length} directory tools match "${term}".`
+        : `Showing ${visibleCurated.length} editorial profiles. Search to explore the full catalog.`;
     }
     if (emptyState) emptyState.style.display = visibleCurated.length === 0 ? "block" : "none";
     return;

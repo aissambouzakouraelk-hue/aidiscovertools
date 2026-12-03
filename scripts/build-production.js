@@ -11,6 +11,9 @@ const preview = path.join(root, '_site');
 const output = path.join(root, '_production');
 const domain = 'https://aidiscovertools.com';
 const cloudflare = process.env.PAGES_HOSTING === 'cloudflare';
+const aliases = require('./editorial-routes.js');
+const pagePath = name => '/' + name + (cloudflare ? '' : '.html');
+const normalizeLinks = html => { for (const [from,to] of Object.entries(aliases)) html=html.replaceAll(from+'.html',to+'.html'); return html; };
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'tools.json'), 'utf8').replace(/^\uFEFF/, ''));
 const { addGoogleTag, ga4Id } = require('./google-tag.js');
 const slug = value => String(value).toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
@@ -35,6 +38,15 @@ for (const item of fs.readdirSync(root, { withFileTypes: true })) {
   let content = fs.readFileSync(path.join(root, item.name));
   if (item.name.endsWith('.html')) {
     let html = content.toString('utf8');
+    const aliasTarget = aliases[item.name.slice(0,-5)];
+    if (aliasTarget) {
+      const target = pagePath(aliasTarget);
+      html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Guide moved | AI Discover Tools</title><link rel="canonical" href="'+domain+target+'"><link rel="stylesheet" href="/styles.css"></head><body><main class="container content-main"><article class="content-shell"><h1>This guide has moved</h1><p>We consolidated overlapping lists into one maintained guide. <a href="'+target+'">Continue to the updated AI tools guide</a>.</p><p><a href="/">Return to directory</a></p></article></main></body></html>';
+      fs.writeFileSync(path.join(output,item.name),html,'utf8');
+      copiedPages++;
+      continue;
+    }
+    html=normalizeLinks(html);
     // Cloudflare Pages redirects /page.html to /page. Keep canonicals and sitemap
     // consistent with those final URLs without altering today's Netlify output.
     const publicPath = cloudflare && item.name.endsWith('.html')
@@ -62,7 +74,7 @@ for (const tool of catalog) {
   if (!key || !fs.existsSync(staged)) throw new Error('Missing staged route: ' + key);
   const folder = path.join(output, 'tools', key);
   fs.mkdirSync(folder, { recursive: true });
-  let html = fs.readFileSync(staged, 'utf8');
+  let html = normalizeLinks(fs.readFileSync(staged, 'utf8'));
   if (tool.review?.whatItIs) {
     reviewed++;
     const contentNeedsVerification = Object.values(tool.review).some(value => verifyMarker.test(String(value)));
@@ -93,16 +105,14 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
 write('sitemap.xml', xml);
 write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + domain + '/sitemap.xml\n');
 write('.nojekyll', '');
-if (cloudflare) {
-  // Only a small, explicit compatibility rule. Cloudflare Pages natively
-  // resolves /tool to tool.html (with its ?name= query) and clean .html URLs.
-  // Do not redirect /tool?name=... to the homepage or lose old Google results.
-  write('_redirects', [
-    '# Legacy homepage URL; all tool queries remain on their original path.',
-    '/home / 301'
-  ].join('\n') + '\n');
+const redirectRules=['# Exact editorial redirects; parameterized tool routes remain unchanged.','/home / 301'];
+for(const [from,to] of Object.entries(aliases)){
+  const target=pagePath(to);
+  redirectRules.push('/'+from+' '+target+' 301'+(cloudflare?'':'!'));
+  redirectRules.push('/'+from+'.html '+target+' 301'+(cloudflare?'':'!'));
 }
-const report = { rootPages: copiedPages, tools: catalog.length, detailedReviews: reviewed,
+write('_redirects',redirectRules.join('\n')+'\n');
+const report = { consolidatedGuides:Object.keys(aliases).length, rootPages: copiedPages, tools: catalog.length, detailedReviews: reviewed,
   indexableReviews: indexedReviews, legacyFallbacks, indexableSitemapUrls: unique.length,
   reviewsWithVerificationMarkers: needsVerification,
   googleAdsTag: 'AW-17735313498', ga4Destination: ga4Id || null,

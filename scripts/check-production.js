@@ -50,6 +50,24 @@ assert(read('404.html').includes('/ai-tool-finder.html'), 'Custom missing-link p
 assert(read('tool-page.js').includes('window.location.replace("/ai-tool-finder.html")'), 'Bare Google tool URLs must redirect to finder');
 const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1].replace(/&amp;/g,'&'));
 assert(urls.length>20,'Production sitemap unexpectedly small');
+const aliases=require('./editorial-routes.js');
+const redirects=read('_redirects');
+for(const [from,to] of Object.entries(aliases)){
+  const dest='https://aidiscovertools.com/'+to+(cloudflare?'':'.html');
+  assert(!urls.some(u=>u==='https://aidiscovertools.com/'+from||u==='https://aidiscovertools.com/'+from+'.html'),'Duplicate guide remains indexable '+from);
+  assert(urls.includes(dest),'Consolidated guide target missing '+to);
+  assert(read(from+'.html').includes('noindex,follow'),'Legacy guide missing noindex '+from);
+  assert(read(from+'.html').includes(dest),'Legacy guide missing canonical '+from);
+  assert(redirects.includes('/'+from+'.html /'+to+(cloudflare?'':'.html')+' 301'),'Legacy guide redirect missing '+from);
+}
+assert(urls.includes('https://aidiscovertools.com/ai-tool-scorecard'+(cloudflare?'':'.html')),'Scorecard not indexable');
+assert(urls.includes('https://aidiscovertools.com/ai-assistant-test-kit'+(cloudflare?'':'.html')),'Test kit not indexable');
+const {scoreCandidate}=require(path.join(out,'ai-tool-scorecard.js'));
+const w=[35,25,20,10,10];
+assert(scoreCandidate([4,3,2,4,3],w,'pass').score===81.25,'Scorecard calculation incorrect');
+assert(scoreCandidate([4,4,4,4,4],w,'fail').eligible===false,'Scorecard safety gate failed');
+assert(scoreCandidate([4,null,4,4,4],w,'pass').score===null,'Incomplete candidate received score');
+
 assert(urls.length===new Set(urls).size,'Duplicate sitemap URL');
 assert(!sitemap.includes('<lastmod>'),'Sitemap must not invent bulk modification dates');
 assert(!sitemap.includes('tool.html?name='),'Do not sitemap parameterized tool templates');
