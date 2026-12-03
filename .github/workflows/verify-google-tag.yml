@@ -15,6 +15,7 @@ jobs:
           'use strict';
           const urls=[
             'https://aidiscovertools.com/',
+            'https://aidiscovertools.com/ai-cost-calculator.html',
             'https://aidiscovertools.com/ai-tools-for-blogging.html',
             'https://aidiscovertools.com/tools/chatgpt/'
           ];
@@ -37,8 +38,7 @@ jobs:
                   const r=await fetch(url,{signal:AbortSignal.timeout(12000),headers:{'User-Agent':'AI-Discover-Tools-Tag-Verification/1.0'}});
                   const h=await r.text();
                   successful=r.ok&&checks.every(check=>check(h)) &&
-                    (!url.endsWith('/ai-tools-for-blogging.html') || true) &&
-                    (url.endsWith('/ai-tools-for-blogging.html') || h.includes('client=ca-pub-7512084984607252'));
+                    (h.includes('client=ca-pub-7512084984607252') === (new URL(url).pathname === '/' || new URL(url).pathname === '/ai-cost-calculator.html'));
                   const found={
                     adsense:h.includes('client=ca-pub-7512084984607252'),
                     awLoader:h.includes('https://www.googletagmanager.com/gtag/js?id='+adsId),
