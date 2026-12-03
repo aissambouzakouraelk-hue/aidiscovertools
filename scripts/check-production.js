@@ -29,6 +29,13 @@ const assertTag = (html, name) => {
   assert((html.match(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=/g) || []).length === 1, 'Duplicate Google loaders in ' + name);
 };
 assertTag(read('index.html'), 'index.html');
+const allowedAdFiles=new Set(['index.html','ai-cost-calculator.html']);
+for(const file of fs.readdirSync(out).filter(f=>f.endsWith('.html'))){
+  assert(read(file).includes(adsCode)===allowedAdFiles.has(file),'Unexpected AdSense eligibility: '+file);
+}
+assert(read('ai-cost-calculator.html').includes('id="costForm"'),'Missing calculator form');
+assert(fs.existsSync(path.join(out,'ai-cost-calculator.js')),'Missing calculator implementation');
+assert(/noindex/i.test(read('tool.html').match(/<meta[^>]+name=["']robots["'][^>]+>/i)?.[0]||''),'Legacy tool template must be noindex');
 const home = read('index.html');
 const googleConsentDefault = home.indexOf("gtag('consent', 'default'");
 const adsenseStart = home.indexOf('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js');
@@ -65,7 +72,7 @@ for(const tool of catalog){
   assert(fs.existsSync(path.join(out,rel)),'Missing legacy tool route '+key);
   const indexed=urls.includes('https://aidiscovertools.com/tools/'+key+'/');
   const html=read(rel);
-  if(indexed){reviews++;assert(/<h1\b/i.test(html),'Indexed review missing heading '+key);assert(html.includes(adsCode),'Indexed editorial page missing AdSense tag '+key);}
+  if(indexed){reviews++;assert(/<h1\b/i.test(html),'Indexed review missing heading '+key);assert(!html.includes(adsCode),'Editorial profile must remain ad-free '+key);}
   else if(tool.review){excluded++;assert(/noindex/i.test(html),'Unverified review must be noindex '+key);}
   else{fallback++;assert(/noindex/i.test(html),'Thin redirect page must be noindex '+key);}
 }

@@ -16,6 +16,10 @@ const { addGoogleTag, ga4Id } = require('./google-tag.js');
 const slug = value => String(value).toLowerCase().trim().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const verifyMarker = /\[VERIFY\]/i;
 const indexable = html => !/<meta\s+name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+// Only the ownership-verification homepage and original calculator may load AdSense.
+const adEligibleRoot = new Set(['index.html', 'ai-cost-calculator.html']);
+const adScript = /<script\\b[^>]*\\bsrc=["']https:\\/\\/pagead2\\.googlesyndication\\.com\\/pagead\\/js\\/adsbygoogle\\.js[^"']*["'][^>]*>\\s*<\\/script>\\s*/gi;
+const adTag = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7512084984607252" crossorigin="anonymous"></script>';
 const write = (name, value) => fs.writeFileSync(path.join(output, name), value, 'utf8');
 if (!fs.existsSync(path.join(preview, 'tools'))) {
   throw new Error('Missing staged tool pages. First run the preview and reviewed-page generators.');
@@ -42,6 +46,8 @@ for (const item of fs.readdirSync(root, { withFileTypes: true })) {
       : html.replace(/<\/head>/i, '  ' + canonicalTag + '\n</head>');
     // JS-driven search and generic tool templates aren't useful sitemap entries.
     if (!['search.html', 'tool.html'].includes(item.name) && indexable(html)) urls.push(fullUrl);
+    html = html.replace(adScript, '');
+    if (adEligibleRoot.has(item.name) && indexable(html)) html = html.replace(/<\/head>/i, adTag + '\n</head>');
     html = addGoogleTag(html, item.name);
     content = Buffer.from(html, 'utf8');
     copiedPages++;
@@ -68,10 +74,7 @@ for (const tool of catalog) {
       html = html.replace(/<meta\s+name=["']robots["'][^>]*>/i, '<meta name="robots" content="index,follow">');
       urls.push(domain + '/tools/' + key + '/');
       indexedReviews++;
-      // Production-only: stage previews stay ad-free, verified editorial profiles can host AdSense.
-      if (!html.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')) {
-        html = html.replace('</head>', '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7512084984607252" crossorigin="anonymous"></script>\n</head>');
-      }
+      // Editorial profiles remain ad-free while their quality is reviewed.
     }
   } else {
     legacyFallbacks++;

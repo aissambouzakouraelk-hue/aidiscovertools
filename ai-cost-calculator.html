@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Tool Cost &amp; Time Savings Calculator | AI Discover Tools</title>
+<meta name="description" content="Calculate monthly AI subscription costs, time saved after review, break-even usage and cost per completed task. Includes a downloadable evaluation worksheet.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://aidiscovertools.com/ai-cost-calculator.html">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.calc-grid label{display:flex;flex-direction:column;gap:6px}.calc-grid input,.calc-grid select{width:100%;padding:10px;border:1px solid #87909b;border-radius:8px;color:inherit;background:transparent;box-sizing:border-box;font:inherit}.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.calc-results div{padding:14px;border:1px solid #87909b;border-radius:10px}.calc-results strong{display:block;font-size:1.35rem}.calc-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.calc-actions button{cursor:pointer;padding:10px 14px;font:inherit}.calc-wrap{overflow-x:auto}.calc-wrap table{width:100%;border-collapse:collapse}.calc-wrap th,.calc-wrap td{text-align:left;padding:10px;border-bottom:1px solid #87909b}.calc-note{font-size:.92em}</style>
+</head><body>
+<header class="navbar"><div class="container nav-wrap"><a class="site-logo" href="/"><span>AI Discover Tools</span></a><nav class="main-nav" aria-label="Primary navigation"><a href="/">Directory</a><a href="best-free-ai-tools.html">Free tools</a><a href="ai-tool-finder.html">Tool finder</a></nav></div></header>
+<main class="container content-main"><article class="content-shell">
+<h1>AI tool cost and time savings calculator</h1>
+<p>Is a paid AI tool worth the subscription? Compare the cost of a repeatable task with and without AI, including the time spent checking and correcting the result. Enter your own prices and timings rather than relying on advertised productivity claims.</p>
+<section class="tool-review-section"><h2>Calculate your monthly break-even point</h2>
+<p>The sample inputs are illustrative, not prices or measured results for a particular product. Use the same currency throughout. All calculations run in your browser; the entries are not sent to a server by this calculator.</p>
+<form id="costForm"><div class="calc-grid">
+<label>Currency <select id="currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CHF">CHF</option></select></label>
+<label>Monthly subscription per seat <input id="subscription" type="number" min="0" max="10000000" step="0.01" value="20" required></label>
+<label>Paid seats <input id="seats" type="number" min="1" max="100000" step="1" value="1" required></label>
+<label>Other monthly costs <input id="extras" type="number" min="0" max="10000000" step="0.01" value="0" required></label>
+<label>Tasks completed per month (all seats) <input id="tasks" type="number" min="1" max="1000000" step="1" value="40" required></label>
+<label>Minutes per task without AI <input id="manual" type="number" min="0" max="100000" step="0.1" value="25" required></label>
+<label>Minutes per task with AI, including editing <input id="assisted" type="number" min="0" max="100000" step="0.1" value="12" required></label>
+<label>Additional monthly setup and maintenance hours <input id="setup" type="number" min="0" max="100000" step="0.1" value="1" required></label>
+<label>Value of one working hour <input id="hourly" type="number" min="0" max="1000000" step="0.01" value="30" required></label>
+</div><div class="calc-actions"><button class="btn-secondary" type="submit">Calculate</button><button class="btn-secondary" type="reset">Reset example</button><button class="btn-secondary" type="button" id="download" disabled>Download CSV</button></div></form>
+<noscript><p>JavaScript is required for the calculator. The formulas and example below can be used manually.</p></noscript>
+<div id="results" class="calc-results" aria-live="polite"></div><p id="interpretation"></p>
+</section>
+<section class="tool-review-section"><h2>How the calculation works</h2>
+<div class="calc-wrap"><table><thead><tr><th>Measure</th><th>Formula</th></tr></thead><tbody>
+<tr><td>Monthly software cost</td><td>Subscription × paid seats + extras</td></tr>
+<tr><td>Net hours saved</td><td>Tasks × (manual minutes − assisted minutes) ÷ 60 − setup hours</td></tr>
+<tr><td>Estimated net value</td><td>Net hours saved × hourly value − software cost</td></tr>
+<tr><td>Software cost per completed task</td><td>Monthly software cost ÷ completed tasks</td></tr>
+<tr><td>Break-even tasks</td><td>Round up (software cost + setup hours × hourly value) ÷ value of time saved per task, when that value is positive.</td></tr>
+</tbody></table></div>
+<p>A positive estimated value does not guarantee cash savings: the freed time must be usable. If an AI draft needs more correction than manual work, the time saved can be negative. If time has no assigned monetary value, a financial break-even point cannot be inferred from time alone.</p>
+<h3>Worked example: a freelancer writing product descriptions</h3><p>Forty descriptions at 25 minutes each take 16 hours and 40 minutes. At 12 minutes per assisted description plus one hour of monthly setup, the same work takes 9 hours. The net time saved is 7 hours and 40 minutes. At $30 per hour, this is $230 of estimated time value. Subtract a $20 subscription and the estimated monthly net value is $210. Break-even occurs at 8 descriptions, after accounting for setup time.</p>
+<h3>Worked example: a team that needs additional editing</h3><p>Three seats at $25 cost $75 per month. If 60 tasks save only two minutes each and maintenance takes three hours, net time saved is negative one hour. At $35 per hour the estimated net value is −$110. Adding seats will not solve the underlying editing problem; reduce review time or choose a simpler workflow.</p>
+</section>
+<section class="tool-review-section"><h2>A practical evaluation worksheet</h2>
+<p>Before paying, run a small comparison using three tasks that resemble your normal work: a typical task, a difficult task and a task where accuracy matters. Use the same brief for manual work and each candidate tool. Start a timer before writing the prompt, stop only when the output is ready to use, and include the time spent fact-checking, formatting and exporting.</p>
+<div class="calc-wrap"><table><thead><tr><th>Record for each trial</th><th>What to check</th></tr></thead><tbody><tr><td>Task and acceptance criteria</td><td>What a usable finished result must contain.</td></tr><tr><td>Manual and assisted minutes</td><td>Include prompt writing, corrections and export.</td></tr><tr><td>Quality pass or fail</td><td>Reject outputs with unsupported facts, broken code or missing requirements.</td></tr><tr><td>Plan restrictions</td><td>Check seats, credits, limits, cancellation and data policies with the provider.</td></tr><tr><td>Repeatability</td><td>Test again on a different day; one good result is not enough.</td></tr></tbody></table></div>
+<p>Use only approved, non-sensitive example data. Do not send customer records, passwords or confidential code to a service without authorization. If your task cannot meet its quality or security criteria, do not treat a positive financial estimate as a reason to buy the tool.</p>
+<p>Next: browse <a href="ai-productivity-tools.html">productivity tools</a>, compare <a href="best-free-ai-tools.html">free and paid alternatives</a>, or use the <a href="ai-tool-finder.html">tool finder</a>. See our <a href="about.html">editorial approach</a>.</p>
+</section></article></main>
+<footer class="site-footer"><div class="container footer-wrap"><nav class="footer-nav" aria-label="Footer"><a href="/">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></footer>
+<script src="ai-cost-calculator.js" defer></script></body></html>
