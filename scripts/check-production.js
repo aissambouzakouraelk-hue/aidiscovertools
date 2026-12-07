@@ -62,6 +62,10 @@ for(const [from,to] of Object.entries(aliases)){
 }
 assert(urls.includes('https://aidiscovertools.com/ai-tool-scorecard'+(cloudflare?'':'.html')),'Scorecard not indexable');
 assert(urls.includes('https://aidiscovertools.com/ai-assistant-test-kit'+(cloudflare?'':'.html')),'Test kit not indexable');
+assert(urls.includes('https://aidiscovertools.com'+(cloudflare?'/chatgpt-office-task-test':'/chatgpt-office-task-test.html')),'Original ChatGPT case study not indexable');
+for (const source of ['index.html','about.html','ai-assistant-test-kit.html']) {
+  assert(read(source).includes('href="chatgpt-office-task-test.html"'),'Missing editorial case study link on '+source);
+}
 const {scoreCandidate}=require(path.join(out,'ai-tool-scorecard.js'));
 const w=[35,25,20,10,10];
 assert(scoreCandidate([4,3,2,4,3],w,'pass').score===81.25,'Scorecard calculation incorrect');

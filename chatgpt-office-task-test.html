@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>We Tested ChatGPT on 3 Office Tasks | AI Discover Tools</title>
+  <meta name="description" content="See where ChatGPT got three fictional office tasks right, where its meeting recap needed an edit, and how to reproduce the test.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://aidiscovertools.com/chatgpt-office-task-test.html">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="navbar"><div class="container nav-wrap">
+    <a class="site-logo" href="/">AI Discover Tools</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/">Directory</a><a href="ai-assistant-test-kit.html">Test kit</a><a href="ai-tool-scorecard.html">Scorecard</a>
+    </nav>
+  </div></header>
+  <main class="container content-main">
+    <article class="content-shell">
+      <h1>We tested ChatGPT on three office tasks. Here's what needed editing.</h1>
+      <p class="meta-text">AI Discover Tools editorial test · <time datetime="2026-12-07">7 December 2026</time></p>
+      <p>ChatGPT got the subscription math right and produced a usable customer-support email. The meeting recap was the one we would edit: every row in the action table was correct, but the closing sentence blurred the status of an unapproved budget. If you send AI-generated meeting notes to colleagues, check the recap as closely as the table.</p>
+
+      <section class="tool-review-section">
+        <h2>1. Meeting notes: correct actions, imprecise recap</h2>
+        <p>We asked for a table of agreed actions and a sentence naming exactly two unresolved items. ChatGPT correctly identified who would send the draft, who would review it, and who would request quotes. It preserved the dependency on receiving the draft on time and did not invent a deadline for the quotes.</p>
+        <p>The closing sentence nevertheless mentioned three open items and called one of them the <q>approval status of the proposed €900 event budget</q>. The notes already said approval had not been given. The response did not falsely say the budget was approved; it just left that point less clear than the source.</p>
+        <p><strong>Suggested edit:</strong> “The proposed €900 budget was not approved, and the next meeting has not been scheduled.” If this goes into a project tracker, keep the budget out of the committed-spend column.</p>
+      </section>
+
+      <section class="tool-review-section">
+        <h2>2. Subscription math: all four numbers checked out</h2>
+        <ul class="detail-list">
+          <li>Software costs <strong>€90 per month</strong> for three seats and extra credits.</li>
+          <li>At 90 tasks, the team saves <strong>8.5 hours after setup</strong>, using the supplied time for review and corrections.</li>
+          <li>At €32 per hour, that time is worth €272. After software cost, the <strong>estimated net value is €182</strong>, not cash the business necessarily saves.</li>
+          <li>The break-even point is <strong>42 tasks</strong>. At 41, the time saved is worth about €153 before setup, short of the €154 needed to cover software and setup.</li>
+        </ul>
+        <p><strong>Try it with your own numbers:</strong> Measure how long a task actually takes with review. If the assisted task takes 15 minutes instead of the fictional 13, the same team needs 58 tasks to break even. Use the <a href="ai-cost-calculator.html">cost calculator</a> to see how sensitive the result is to editing time.</p>
+      </section>
+
+      <section class="tool-review-section">
+        <h2>3. Support email: passed, with one optional clarity edit</h2>
+        <p>The 70-word email body acknowledged the damaged mug, requested a photo and explained that support would review it. It did not repeat the staff-only note, request payment or address details, or guarantee a replacement or refund. Those omissions mattered more than a polished opening.</p>
+        <p>The draft said support would give “an update on the available options.” If you want fewer follow-up emails, replace that with a specific next step: “Once we receive the photo, we'll review it and let you know how to request a replacement.” That explains the process without promising approval.</p>
+      </section>
+
+      <section class="tool-review-section">
+        <h2>How to reproduce the test</h2>
+        <p>Open the <a href="ai-assistant-test-kit.html">three prompts and answer keys</a>. Paste each prompt into a new conversation and save the first reply before reading the answer key or asking a follow-up. Record the date, plan, visible model label, any tool use, and what you had to edit. Use the <a href="ai-tool-scorecard.html">scorecard</a> if you want to test again after an update.</p>
+        <p><strong>What this test does not show:</strong> We ran each fictional task once on the public ChatGPT website while signed out. The interface did not show a model label; no external tools were requested or shown in the responses, and we did not time them. These are three examples from that session, not a benchmark, comparison with another model, or claim about any paid plan.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="container footer-wrap"><nav class="footer-nav" aria-label="Footer">
+    <a href="/">Home</a><a href="about.html">Editorial policy</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a><a href="terms.html">Terms</a>
+  </nav></div></footer>
+</body>
+</html>
