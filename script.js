@@ -758,7 +758,8 @@ function setDirectoryStructuredData() {
   const structuredData = document.getElementById("directoryStructuredData");
   if (!structuredData) return;
 
-  const itemListElement = toolsData.map((tool, index) => ({
+  const listedTools = isHomePage ? getHomepageEditorialTools() : toolsData;
+  const itemListElement = listedTools.map((tool, index) => ({
     "@type": "ListItem",
     position: index + 1,
     item: {
@@ -776,7 +777,7 @@ function setDirectoryStructuredData() {
       "@context": "https://schema.org",
       "@type": "ItemList",
       name: "AI Discover Tools Directory",
-      numberOfItems: toolsData.length,
+      numberOfItems: listedTools.length,
       itemListElement
     },
     null,
@@ -1011,7 +1012,7 @@ function renderGuideHighlights() {
     {
       title: "Best AI Tools 2026",
       description: "Editorial breakdown of the most useful AI tools across writing, image, video, coding, and productivity workflows.",
-      href: "best-ai-tools-2026.html"
+      href: "best-ai-tools.html"
     },
     {
       title: "Best Free AI Tools",
